@@ -1,0 +1,61 @@
+
+# ==========================================
+# MM-CTR Competition - Git Ignore
+# ==========================================
+
+# 1. Datasets
+/data/*
+!/data/README
+!/data/README.md
+
+# 2. Trained models and checkpoints
+/models/*
+!/models/.gitkeep
+
+# 3. Generated outputs and submissions
+/outputs/*
+
+# 4. Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# 5. Jupyter Notebook
+.ipynb_checkpoints/
+.jupyter/
+
+# 6. Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# 7. Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# 8. Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+.DS_Store
+Thumbs.db
+
+# 9. IDE configuration
+.vscode/
+.idea/
+
+# 10. External repositories and caches
+/external/
+.cache/
+huggingface_cache/
+
+# 11. Python build files
+build/
+dist/
+*.egg-info/
