@@ -25,32 +25,24 @@ The project is implemented with **Python, PyTorch, Pandas, NumPy, and Scikit-lea
 | 5. Task 1 — Multimodal Embeddings | Train a custom fusion encoder to generate new 128D item representations. |
 | 6. Task 1 & 2 | Train CustomMCTR using the newly generated embeddings and prepare a combined submission. |
 
-## 3. Model Architectures
 
-### CustomMCTR Multi-Head — CTR Prediction
+## Model Architectures
 
-A custom PyTorch architecture combining:
+### 1. CustomMCTR Multi-Head — Task 2
 
-- **Multimodal Embeddings:** 128D fixed item representations.
-- **GRU Encoder:** Models sequential user interactions.
-- **Multi-Head Attention:** 4 attention heads identify relevant historical items.
-- **Gated Fusion:** Combines target-item and user-interest representations.
-- **Categorical Embeddings:** Item ID, tags, likes level, and views level.
-- **Prediction MLP:** 360 → 128 → 64 → 1.
+Our custom CTR prediction model combines a GRU history encoder,
+multi-head target attention, gated feature fusion, and an MLP.
 
-**Training:** AdamW, BCEWithLogitsLoss, early stopping, and checkpoint selection based on validation ROC-AUC.
+![CustomMCTR Multi-Head Architecture](images/custommctr_multihead.png)
 
-### CustomFusionEncoder — Multimodal Representation Learning
+### 2. CustomFusionEncoder — Task 1
 
-A separate trainable architecture designed to generate **128-dimensional item embeddings**.
+Our custom multimodal encoder combines text and image features
+using trainable projections, learned gated fusion, and
+contrastive learning to generate 128-dimensional item embeddings.
 
-It combines:
+![CustomFusionEncoder Architecture](images/custom_fusion_encoder.png)
 
-- Precomputed text and image features.
-- Independent text and image projection networks.
-- Learnable gated multimodal fusion.
-- Element-wise feature interactions and residual fusion.
-- Self-supervised contrastive learning.
 
 The resulting embeddings are used as fixed input features for **CustomMCTR**, forming a two-stage Task 1 & 2 pipeline.
 
