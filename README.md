@@ -28,23 +28,22 @@ The project is implemented with **Python, PyTorch, Pandas, NumPy, and Scikit-lea
 
 ## Model Architectures
 
-### 1. CustomMCTR Multi-Head — Task 2
 
-Our custom CTR prediction model combines a GRU history encoder,
-multi-head target attention, gated feature fusion, and an MLP.
 
-![CustomMCTR Multi-Head Architecture](images/custommctr_multihead.png)
+![Model Architectures](images/ArchitecturesMM-CTR.jpg)
 
-### 2. CustomFusionEncoder — Task 1
+### 1. CustomFusionEncoder — Task 1
 
 Our custom multimodal encoder combines text and image features
 using trainable projections, learned gated fusion, and
 contrastive learning to generate 128-dimensional item embeddings.
 
-![CustomFusionEncoder Architecture](images/custom_fusion_encoder.png)
-
-
 The resulting embeddings are used as fixed input features for **CustomMCTR**, forming a two-stage Task 1 & 2 pipeline.
+
+### 2. CustomMCTR Multi-Head — Task 2
+
+Our custom CTR prediction model combines a GRU history encoder,
+multi-head target attention, gated feature fusion, and an MLP.
 
 ## 4. Results
 
@@ -72,6 +71,7 @@ The combined pipeline generates custom 128D embeddings, trains CustomMCTR, evalu
 ```text
 MM-CTR/
 ├── data/
+├── images/
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_ctr_prediction.ipynb
