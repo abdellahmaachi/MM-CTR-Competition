@@ -30,7 +30,7 @@ The project is implemented with **Python, PyTorch, Pandas, NumPy, and Scikit-lea
 
 
 
-![Model Architectures](images/ArchitecturesMM-CTR.jpg)
+![Model Architectures](presentation/ArchitecturesMM-CTR.jpg)
 
 ### 1. CustomFusionEncoder — Task 1
 
