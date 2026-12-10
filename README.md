@@ -71,7 +71,7 @@ The combined pipeline generates custom 128D embeddings, trains CustomMCTR, evalu
 ```text
 MM-CTR/
 ├── data/
-├── images/
+├── presentation/
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_ctr_prediction.ipynb
